@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chain Reaction: Minimal Edition</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="ui">
+        <div class="stat left">SCORE <span id="score">0</span></div>
+        <div class="stat center">LEVEL <span id="level">1</span></div>
+        <div class="stat right">TARGET <span id="target">0/0</span></div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <!-- CLASSIC OVERLAY (Menu / Game Over) -->
+    <div class="overlay active" id="overlay">
+
+        <div class="header-group">
+            <h1 id="title">CHAIN REACTION</h1>
+            <p id="desc">MINIMAL EDITION</p>
+        </div>
+
+        <button class="menu-btn" id="btn-play">PLAY</button>
+
+        <button class="menu-btn hidden" id="btn-next">NEXT</button> <!-- Hidden button for Next/Retry -->
+
+        <div class="credits" id="credits">
+            <p>ORIGINAL CONCEPT BY <a href="http://yvoschaap.com" target="_blank">YVO SCHAAP</a></p>
+            <p><a href="https://yvoschaap.com/chainrxn/" target="_blank">PLAY ORIGINAL VERSION</a></p>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="game.js" type="module"></script>
+</body>
+
+</html>
