@@ -194,7 +194,11 @@ class Game {
         });
 
         this.btnNext.addEventListener('click', () => {
-            if (this.gameState === "gameover") {
+            if (this.gameState === "gameover" && this.btnNext.textContent === "PLAY AGAIN") {
+                this.lvl = 0;
+                this.score = 0;
+                this.start();
+            } else if (this.gameState === "gameover") {
                 // simple mode keeps lvl and score on retry
                 this.start();
             } else if (this.gameState === "levelout") {
@@ -210,24 +214,32 @@ class Game {
     resize() {
         this.width = window.innerWidth;
         this.height = window.innerHeight;
-        this.canvas.width = this.width;
-        this.canvas.height = this.height;
+        
+        const dpr = window.devicePixelRatio || 1;
+        this.canvas.width = this.width * dpr;
+        this.canvas.height = this.height * dpr;
+        
+        this.canvas.style.width = this.width + "px";
+        this.canvas.style.height = this.height + "px";
+        
+        this.ctx.scale(dpr, dpr);
+    }
+
+    getLevelData(lvl) {
+        if (lvl < LEVELS.length) return LEVELS[lvl];
+        
+        const baseLevel = LEVELS[LEVELS.length - 1]; 
+        const extraLvl = lvl - LEVELS.length + 1;
+        
+        const total = baseLevel.total + extraLvl * 5;
+        const diff = Math.min(10, 5 + Math.floor(extraLvl / 2));
+        const target = total - diff;
+        
+        return { target, total };
     }
 
     start() {
-        if (this.lvl >= LEVELS.length) {
-            this.title.textContent = "YOU WIN";
-            this.desc.textContent = `FINAL SCORE: ${this.score}`;
-            this.btnNext.textContent = "PLAY AGAIN";
-            this.btnNext.classList.remove('hidden');
-            this.btnPlay.classList.add('hidden');
-            this.overlay.className = "overlay active";
-            if (this.credits) this.credits.style.display = 'none';
-            this.gameState = "gameover";
-            return;
-        }
-
-        this.req = LEVELS[this.lvl];
+        this.req = this.getLevelData(this.lvl);
         this.balls = [];
         this.floatingTexts = [];
         this.expanded = 0;
